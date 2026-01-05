@@ -178,10 +178,10 @@ async function clickPrepare(req, res) {
 
   // Check amount
   if (Number(payment.amount) !== Number(amount)) {
-    logger.error('Click PREPARE: Invalid amount', { 
-      merchant_trans_id, 
-      expected: payment.amount, 
-      got: amount 
+    logger.error('Click PREPARE: Invalid amount', {
+      merchant_trans_id,
+      expected: payment.amount,
+      got: amount
     });
     return clickError(res, -2, 'Invalid amount');
   }  // Success
