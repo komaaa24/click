@@ -12,18 +12,28 @@ function toYYYYMMDD(date) {
 }
 
 function buildClickPayUrl({ amount, transactionParam, returnUrl, cardType }) {
+  // Click payment URL format: https://my.click.uz/services/pay
   const url = new URL('/services/pay', config.click.baseUrl);
   url.searchParams.set('service_id', String(config.click.serviceId));
   url.searchParams.set('merchant_id', String(config.click.merchantId));
-  // Click expects integer amount in soms
   url.searchParams.set('amount', String(Math.round(amount)));
   url.searchParams.set('transaction_param', String(transactionParam));
-  url.searchParams.set('return_url', String(returnUrl || config.click.returnUrl));
-  const effectiveCardType = cardType || config.click.cardType;
-  if (effectiveCardType) url.searchParams.set('card_type', String(effectiveCardType));
+
+  if (returnUrl || config.click.returnUrl) {
+    url.searchParams.set('return_url', String(returnUrl || config.click.returnUrl));
+  }
+
+  if (cardType || config.click.cardType) {
+    url.searchParams.set('card_type', String(cardType || config.click.cardType));
+  }
 
   const finalUrl = url.toString();
-  logger.info('Click payment URL generated', { url: finalUrl, amount });
+  logger.info('Click payment URL', {
+    url: finalUrl,
+    amount: Math.round(amount),
+    service_id: config.click.serviceId,
+    merchant_id: config.click.merchantId
+  });
   return finalUrl;
 }
 
