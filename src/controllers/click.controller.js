@@ -177,19 +177,14 @@ async function clickPrepare(req, res) {
   }
 
   // Check amount
-  // Click sends amount in tiyins, we store in soms (1 som = 100 tiyin)
-  const amountInTiyin = Math.round(Number(payment.amount) * 100);
-  if (amountInTiyin !== Number(amount)) {
-    logger.error('Click PREPARE: Invalid amount', {
-      merchant_trans_id,
-      expectedSom: payment.amount,
-      expectedTiyin: amountInTiyin,
-      gotTiyin: amount
+  if (Number(payment.amount) !== Number(amount)) {
+    logger.error('Click PREPARE: Invalid amount', { 
+      merchant_trans_id, 
+      expected: payment.amount, 
+      got: amount 
     });
     return clickError(res, -2, 'Invalid amount');
-  }
-
-  // Success
+  }  // Success
   res.json({
     click_trans_id,
     merchant_trans_id,
