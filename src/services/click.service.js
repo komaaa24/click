@@ -21,7 +21,10 @@ function buildClickPayUrl({ amount, transactionParam, returnUrl, cardType }) {
   url.searchParams.set('return_url', String(returnUrl || config.click.returnUrl));
   const effectiveCardType = cardType || config.click.cardType;
   if (effectiveCardType) url.searchParams.set('card_type', String(effectiveCardType));
-  return url.toString();
+
+  const finalUrl = url.toString();
+  logger.info('Click payment URL generated', { url: finalUrl, amount });
+  return finalUrl;
 }
 
 async function clickApiRequest(method, path, { json } = {}) {

@@ -325,6 +325,7 @@ async function clickReturnCallback(req, res) {
 }
 
 async function quickPay(req, res) {
+  const startTime = Date.now();
   const amount = parseFloat(req.query.amount);
   const userId = req.query.user_id ? parseInt(req.query.user_id) : 1;
 
@@ -333,11 +334,22 @@ async function quickPay(req, res) {
   }
 
   const clickMerchantTransId = crypto.randomUUID();
+
+  const dbStart = Date.now();
   const payment = await paymentRepo.createPayment({ userId, amount, clickMerchantTransId });
+  const dbTime = Date.now() - dbStart;
 
   const clickPayUrl = clickService.buildClickPayUrl({
     amount: payment.amount,
     transactionParam: payment.click_merchant_trans_id
+  });
+
+  const totalTime = Date.now() - startTime;
+  logger.info('QuickPay redirect', {
+    totalTime: `${totalTime}ms`,
+    dbTime: `${dbTime}ms`,
+    amount,
+    merchantTransId: clickMerchantTransId
   });
 
   res.redirect(302, clickPayUrl);
