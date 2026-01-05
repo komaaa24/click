@@ -352,9 +352,8 @@ async function quickPay(req, res) {
     merchantTransId: clickMerchantTransId
   });
 
-  // Instant loading page with preconnect optimization
-  const redirectPageUrl = `/redirect.html?url=${encodeURIComponent(clickPayUrl)}&amount=${amount}`;
-  res.redirect(302, redirectPageUrl);
+  // Direct redirect to Click payment page
+  res.redirect(302, clickPayUrl);
 } module.exports = {
   createPayment,
   getPayment,
