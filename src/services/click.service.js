@@ -15,7 +15,9 @@ function buildClickPayUrl({ amount, transactionParam, returnUrl, cardType }) {
   const url = new URL('/services/pay', config.click.baseUrl);
   url.searchParams.set('service_id', String(config.click.serviceId));
   url.searchParams.set('merchant_id', String(config.click.merchantId));
-  url.searchParams.set('amount', String(amount));
+  // Click expects amount in tiyins (1 som = 100 tiyin)
+  const amountInTiyin = Math.round(amount * 100);
+  url.searchParams.set('amount', String(amountInTiyin));
   url.searchParams.set('transaction_param', String(transactionParam));
   url.searchParams.set('return_url', String(returnUrl || config.click.returnUrl));
   const effectiveCardType = cardType || config.click.cardType;
