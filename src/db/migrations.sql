@@ -5,7 +5,7 @@ DROP FUNCTION IF EXISTS set_updated_at() CASCADE;
 -- Core payments table
 CREATE TABLE payments (
   id SERIAL PRIMARY KEY,
-  user_id INTEGER NOT NULL,
+  user_id BIGINT NOT NULL,
   amount NUMERIC(14,2) NOT NULL,
   click_merchant_trans_id VARCHAR(128) NOT NULL,
   click_payment_id BIGINT,
